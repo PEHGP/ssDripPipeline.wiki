@@ -1,1 +1,2 @@
-Welcome to the drippipline wiki!
+### 1.Quality Control
+> fastqc -t 10 *.gz
