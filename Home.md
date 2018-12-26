@@ -1,10 +1,16 @@
 ### 1.Quality Control
-```fastqc -t 10 *.fastq.gz```
+```
+fastqc -t 10 *.fastq.gz
+```
 ### 2.Cut Adapter
-```trim_galore --phred33 --fastqc --stringency 10 --gzip --length 50 --max_n 10 --clip_R1 10 --clip_R2 10 --three_prime_clip_R1 10 --three_prime_clip_R2 10 --paired test_1.fastq.gz test_2.fastq.gz```
+```
+trim_galore --phred33 --fastqc --stringency 10 --gzip --length 50 --max_n 10 --clip_R1 10 --clip_R2 10 --three_prime_clip_R1 10 --three_prime_clip_R2 10 --paired test_1.fastq.gz test_2.fastq.gz
+```
 ### 3.Alignment
-```bowtie2-build --threads 10 RefGenome.fasta RefGenome
-   bowtie2 --local --phred33 -p 10 -t -x RefGenome -1 test_1.fastq.gz -2 test_2.fastq.gz 2>test_align.info|samtools view -bS -1 |samtools sort -@ 10 -m 5G -l 9 -o test.sort.bam```
+```
+bowtie2-build --threads 10 RefGenome.fasta RefGenome
+bowtie2 --local --phred33 -p 10 -t -x RefGenome -1 test_1.fastq.gz -2 test_2.fastq.gz 2>test_align.info|samtools view -bS -1 |samtools sort -@ 10 -m 5G -l 9 -o test.sort.bam
+```
 ### 4.Remove Duplicates
 ```java -jar picard.jar MarkDuplicates REMOVE_DUPLICATES=true METRICS_FILE=test.matrix INPUT=test.sort.bam OUTPUT=test.sort.paird_dup.bam```
 ### 5.Split Strand
