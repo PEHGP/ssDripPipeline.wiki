@@ -12,6 +12,11 @@ bowtie2-build --threads 10 RefGenome.fasta RefGenome
 bowtie2 --local --phred33 -p 10 -t -x RefGenome -1 test_1.fastq.gz -2 test_2.fastq.gz 2>test_align.info|samtools view -bS -1 |samtools sort -@ 10 -m 5G -l 9 -o test.sort.bam
 ```
 ### 4.Remove Duplicates
-```java -jar picard.jar MarkDuplicates REMOVE_DUPLICATES=true METRICS_FILE=test.matrix INPUT=test.sort.bam OUTPUT=test.sort.paird_dup.bam```
+```
+java -jar picard.jar MarkDuplicates REMOVE_DUPLICATES=true METRICS_FILE=test.matrix INPUT=test.sort.bam OUTPUT=test.sort.paird_dup.bam
+```
 ### 5.Split Strand
-```samtools view -b -f 128 -F 16 %s > fwd1.bam```
+```
+samtools view -b -f 128 -F 16 %s > fwd1.bam
+
+```
