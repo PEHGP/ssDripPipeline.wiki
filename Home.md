@@ -17,11 +17,19 @@ java -jar picard.jar MarkDuplicates REMOVE_DUPLICATES=true METRICS_FILE=test.mat
 ```
 ### 5.Split Strand
 ```
-samtools view -b -f 128 -F 16 %s > fwd1.bam
-samtools view -b -f 80 %s > fwd2.bam
-samtools merge -f %s_fwd.bam fwd1.bam fwd2.bam
-samtools view -b -f 144 %s > rev1.bam
-samtools view -b -f 64 -F 16 %s > rev2.bam
-samtools merge -f %s_rev.bam rev1.bam rev2.bam
-
+samtools view -b -f 128 -F 16 test.sort.paird_dup.bam > fwd1.bam
+samtools view -b -f 80 test.sort.paird_dup.bam > fwd2.bam
+samtools merge -f test_fwd.bam fwd1.bam fwd2.bam
+samtools view -b -f 144 test.sort.paird_dup.bam > rev1.bam
+samtools view -b -f 64 -F 16 test.sort.paird_dup.bam > rev2.bam
+samtools merge -f test_rev.bam rev1.bam rev2.bam
+```
+### 6.Call Peak
+```
+macs2 callpeak -t test.sort.paird_dup.bam -f BAMPE -g 119300826 -n test
+awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/{print $1"\t"$2"\t"$3"\t"$NF}' test_peaks.xls >test_peaks.bed
+```
+### 7.Bam to BigWig
+```
+bamCoverage --extendReads -v -p 10 -b test.sort.paird_dup.bam -o test_norm.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM
 ```
