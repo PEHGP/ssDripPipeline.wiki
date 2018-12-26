@@ -18,5 +18,10 @@ java -jar picard.jar MarkDuplicates REMOVE_DUPLICATES=true METRICS_FILE=test.mat
 ### 5.Split Strand
 ```
 samtools view -b -f 128 -F 16 %s > fwd1.bam
+samtools view -b -f 80 %s > fwd2.bam
+samtools merge -f %s_fwd.bam fwd1.bam fwd2.bam
+samtools view -b -f 144 %s > rev1.bam
+samtools view -b -f 64 -F 16 %s > rev2.bam
+samtools merge -f %s_rev.bam rev1.bam rev2.bam
 
 ```
