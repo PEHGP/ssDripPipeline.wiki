@@ -29,7 +29,7 @@ samtools merge -f test_rev.bam rev1.bam rev2.bam
 ```
 ### 6.Call Peak
 ```
-macs2 callpeak -t test.sort.paird_dup.bam -f BAMPE -g 119300826 -n test
+macs2 callpeak -t test.sort.paird_dup.bam -f BAMPE -g 119300826 --keep-dup all -n test
 awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/{print $1"\t"$2"\t"$3"\t"$NF}' test_peaks.xls >test_peaks.bed
 ```
 ### 7.Bam to BigWig
