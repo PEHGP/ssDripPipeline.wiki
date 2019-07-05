@@ -29,10 +29,13 @@ samtools merge -f test_rev.bam rev1.bam rev2.bam
 ```
 ### 6.Call Peak
 ```
-macs2 callpeak -t test.sort.paird_dup.bam -f BAMPE -g 119300826 --keep-dup all -n test
-awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/{print $1"\t"$2"\t"$3"\t"$NF}' test_peaks.xls >test_peaks.bed
+macs2 callpeak -t test_rev.bam -f BAMPE -g 119300826 --keep-dup all -n test_rev
+macs2 callpeak -t test_fwd.bam -f BAMPE -g 119300826 --keep-dup all -n test_fwd
+awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_fwd_peaks.xls >test_fwd_peaks.bed
+awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_rev_peaks.xls >test_rev_peaks.bed
 ```
 ### 7.Bam to BigWig
 ```
-bamCoverage --extendReads -v -p 10 -b test.sort.paird_dup.bam -o test_norm.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM
+bamCoverage --extendReads -v -p 10 -b test_fwd.bam -o test_fwd.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
+bamCoverage --extendReads -v -p 10 -b test_rev.bam -o test_rev.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
 ```
