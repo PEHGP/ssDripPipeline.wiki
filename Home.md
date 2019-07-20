@@ -5,7 +5,8 @@ step by step protocols.
 ```
 fastqc -t 10 *.fastq.gz
 ```
-### 2.Cut Adapter at the end of the sequence
+### 2.Cut Adapter 
+We cut adapter at the end of the sequence.
 ```
 trim_galore --phred33 --fastqc --stringency 10 --gzip --length 50 --max_n 10 --clip_R1 10 --clip_R2 10 --three_prime_clip_R1 10 --three_prime_clip_R2 10 --paired test_1.fastq.gz test_2.fastq.gz
 ```
