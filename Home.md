@@ -37,6 +37,6 @@ awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$
 ```
 ### 7.Bam to BigWig
 ```
-bamCoverage --extendReads -v -p 10 -b test_fwd.bam -o test_fwd.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
-bamCoverage --extendReads -v -p 10 -b test_rev.bam -o test_rev.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
+bamCoverage -v -p 10 -b test_fwd.bam -o test_fwd.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
+bamCoverage -v -p 10 -b test_rev.bam -o test_rev.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC
 ```
