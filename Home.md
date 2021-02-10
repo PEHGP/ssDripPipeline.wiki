@@ -32,8 +32,8 @@ samtools merge -f test_rev.bam rev1.bam rev2.bam
 ```
 macs2 callpeak -t test_rev.bam -f BAMPE -g 119300826 --keep-dup all -n test_rev
 macs2 callpeak -t test_fwd.bam -f BAMPE -g 119300826 --keep-dup all -n test_fwd
-awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_fwd_peaks.xls >test_fwd_peaks.bed
-awk -F'\t' '$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_rev_peaks.xls >test_rev_peaks.bed
+awk -F'\t' '$0!~/name$/&&$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_fwd_peaks.xls >test_fwd_peaks.bed
+awk -F'\t' '$0!~/name$/&&$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_rev_peaks.xls >test_rev_peaks.bed
 ```
 ### 7.Bam to BigWig
 ```
