@@ -17,7 +17,7 @@ samtools idxstats test.sort.paird_dup.bam|grep -P 'Chr\d'|awk '{sum+=$3}END{prin
 **Spike-in Scale Factor=(drip_ref_total_reads/input_ref_total_reads)/(drip_ecoli_total_reads/input_ecoli_total_reads)**
 ### 3.Bam to BigWig
 The $scale_factor is the spike-in scale factor.  
-These parameters --effectiveGenomeSize, --ignoreForNormalization, --scaleFactor need to be adjusted to fit your own data
+These parameters --effectiveGenomeSize, --ignoreForNormalization, --scaleFactor need to be adjusted to fit your own data.
 ```
 bamCoverage –p 10 -b test_fwd.bam -o test_fwd_norm.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC --scaleFactor $scale_factor
 bamCoverage –p 10 -b test_rev.bam -o test_rev_norm.bw --binSize 100 --effectiveGenomeSize 119300826  --normalizeUsing RPGC --ignoreForNormalization ChrM ChrC --scaleFactor $scale_factor
