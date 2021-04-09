@@ -29,6 +29,7 @@ samtools view -b -f 64 -F 16 test.sort.paird_dup.bam > rev2.bam
 samtools merge -f test_rev.bam rev1.bam rev2.bam
 ```
 ### 6.Peak Calling
+ChrM is mitochondrion sequence name. ChrC is chloroplast sequence name. please assign these to fit needs.
 ```
 macs2 callpeak -t test_rev.bam -f BAMPE -g 119300826 --keep-dup all -n test_rev
 macs2 callpeak -t test_fwd.bam -f BAMPE -g 119300826 --keep-dup all -n test_fwd
@@ -36,6 +37,8 @@ awk -F'\t' '$0!~/name$/&&$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"
 awk -F'\t' '$0!~/name$/&&$0!~/^#/&&$0!=""&&$1!~/^ChrM/&&$1!~/^ChrC/{print $1"\t"$2"\t"$3"\t"$NF}' test_rev_peaks.xls >test_rev_peaks.bed
 ```
 ### 7.Bam to BigWig
+These parameters --effectiveGenomeSize, --ignoreForNormalization, need to be adjusted to fit your own data.  
+[Details about effective genome size](https://deeptools.readthedocs.io/en/latest/content/feature/effectiveGenomeSize.html)
 ```
 samtools index test_fwd.bam
 samtools index test_rev.bam
