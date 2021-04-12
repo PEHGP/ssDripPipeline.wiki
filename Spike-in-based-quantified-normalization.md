@@ -6,7 +6,7 @@ The E. coli genome is used as a chromosome of the reference genome to participat
 cat RefGenome.fasta EcoliGenome.fasta >RefGenome_EcoliGenome.fasta
 bowtie2-build --threads 10 RefGenome_EcoliGenome.fasta RefGenome_EcoliGenome
 ```
-Adapter Cutting and Tail Trimming, Alignment, Duplicates Removing, Strand Splitting, Peak Calling are the same as the normal protocols.
+Adapter Cutting and Tail Trimming, Alignment, Duplicates Removing, Strand Splitting, Peak Calling are the same as the [normal protocols](https://github.com/PEHGP/DripPipline/wiki).
 ### 2.Spike-in Scale Factor Calculating
 ```
 #E. coli total reads, BW25113 is the E. coli chromosome name, please assign this to fit needs.
