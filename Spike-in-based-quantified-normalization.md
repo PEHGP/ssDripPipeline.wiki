@@ -32,7 +32,7 @@ cat *_peaks.bed|bedtools sort -i -|bedtools merge -i -|bedtools sort -i - >merge
 multiBamSummary BED-file -p 10 --BED merge.bed --bamfiles *.sort.paird_dup.bam -o results.npz --outRawCounts results.txt --scalingFactors deseq_scale.txt
 ```
 #### 4.3 DESeq2 using custom scale factor
-The DEseq2 scale factor from step 4.3 of each sample is multiplied by the spike-in scale factor from step 2 of each sample. Then, divide these results by 1 to get the final custom scale factor.
+The DEseq2 scale factor from step 4.2 of each sample is multiplied by the spike-in scale factor from step 2 of each sample. Then, divide these results by 1 to get the final custom scale factor.
 ```
 dds <- DESeqDataSetFromMatrix(countData=countdata, colData=coldata, design=~condition)
 sizefactor <- c(2,2,3,3) #custom scale factor
