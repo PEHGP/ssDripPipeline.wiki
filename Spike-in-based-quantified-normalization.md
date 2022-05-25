@@ -24,6 +24,7 @@ bamCoverage –p 10 -b test_rev.bam -o test_rev_norm.bw --binSize 100 --effectiv
 ```
 ### 4.Peak Difference Analysis Using DESeq2
 #### 4.1 Peak merging of all samples
+The peaks that need to remove E. coli in merge.bed
 ```
 cat *_peaks.bed|bedtools sort -i -|bedtools merge -i -|bedtools sort -i - >merge.bed
 ```
